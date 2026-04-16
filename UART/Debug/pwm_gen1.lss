@@ -1,0 +1,307 @@
+
+pwm_gen1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000000  00800100  00800100  00000196  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         00000142  00000000  00000000  00000054  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .comment      00000030  00000000  00000000  00000196  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000001c8  2**2
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000080  00000000  00000000  00000208  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00000ba2  00000000  00000000  00000288  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 00000840  00000000  00000000  00000e2a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   0000050e  00000000  00000000  0000166a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  0000006c  00000000  00000000  00001b78  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    00000472  00000000  00000000  00001be4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    0000022b  00000000  00000000  00002056  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 00000030  00000000  00000000  00002281  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	19 c0       	rjmp	.+50     	; 0x34 <__ctors_end>
+   2:	20 c0       	rjmp	.+64     	; 0x44 <__bad_interrupt>
+   4:	1f c0       	rjmp	.+62     	; 0x44 <__bad_interrupt>
+   6:	1e c0       	rjmp	.+60     	; 0x44 <__bad_interrupt>
+   8:	1d c0       	rjmp	.+58     	; 0x44 <__bad_interrupt>
+   a:	1c c0       	rjmp	.+56     	; 0x44 <__bad_interrupt>
+   c:	1b c0       	rjmp	.+54     	; 0x44 <__bad_interrupt>
+   e:	1a c0       	rjmp	.+52     	; 0x44 <__bad_interrupt>
+  10:	19 c0       	rjmp	.+50     	; 0x44 <__bad_interrupt>
+  12:	18 c0       	rjmp	.+48     	; 0x44 <__bad_interrupt>
+  14:	17 c0       	rjmp	.+46     	; 0x44 <__bad_interrupt>
+  16:	16 c0       	rjmp	.+44     	; 0x44 <__bad_interrupt>
+  18:	15 c0       	rjmp	.+42     	; 0x44 <__bad_interrupt>
+  1a:	14 c0       	rjmp	.+40     	; 0x44 <__bad_interrupt>
+  1c:	13 c0       	rjmp	.+38     	; 0x44 <__bad_interrupt>
+  1e:	12 c0       	rjmp	.+36     	; 0x44 <__bad_interrupt>
+  20:	11 c0       	rjmp	.+34     	; 0x44 <__bad_interrupt>
+  22:	10 c0       	rjmp	.+32     	; 0x44 <__bad_interrupt>
+  24:	0f c0       	rjmp	.+30     	; 0x44 <__bad_interrupt>
+  26:	0e c0       	rjmp	.+28     	; 0x44 <__bad_interrupt>
+  28:	0d c0       	rjmp	.+26     	; 0x44 <__bad_interrupt>
+  2a:	0c c0       	rjmp	.+24     	; 0x44 <__bad_interrupt>
+  2c:	0b c0       	rjmp	.+22     	; 0x44 <__bad_interrupt>
+  2e:	0a c0       	rjmp	.+20     	; 0x44 <__bad_interrupt>
+  30:	09 c0       	rjmp	.+18     	; 0x44 <__bad_interrupt>
+  32:	08 c0       	rjmp	.+16     	; 0x44 <__bad_interrupt>
+
+00000034 <__ctors_end>:
+  34:	11 24       	eor	r1, r1
+  36:	1f be       	out	0x3f, r1	; 63
+  38:	cf ef       	ldi	r28, 0xFF	; 255
+  3a:	d4 e0       	ldi	r29, 0x04	; 4
+  3c:	de bf       	out	0x3e, r29	; 62
+  3e:	cd bf       	out	0x3d, r28	; 61
+  40:	04 d0       	rcall	.+8      	; 0x4a <main>
+  42:	7d c0       	rjmp	.+250    	; 0x13e <_exit>
+
+00000044 <__bad_interrupt>:
+  44:	dd cf       	rjmp	.-70     	; 0x0 <__vectors>
+
+00000046 <atmel_start_init>:
+/**
+ * Initializes MCU, drivers and middleware in the project
+ **/
+void atmel_start_init(void)
+{
+	system_init();
+  46:	5a d0       	rcall	.+180    	; 0xfc <system_init>
+  48:	08 95       	ret
+
+0000004a <main>:
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <util/delay.h>
+int main(void)
+{
+	atmel_start_init();
+  4a:	fd df       	rcall	.-6      	; 0x46 <atmel_start_init>
+	PRR=0;
+  4c:	10 92 64 00 	sts	0x0064, r1	; 0x800064 <__TEXT_REGION_LENGTH__+0x7fe064>
+	DDRD = (1<<DDD5)|(1<<DDD6);
+  50:	80 e6       	ldi	r24, 0x60	; 96
+  52:	8a b9       	out	0x0a, r24	; 10
+	TCCR0A=(1<<COM0A1)|(1<<COM0A0)|(1<<COM0B1)|(1<<COM0B0)|(1<<WGM00)|(1<<WGM01);
+  54:	83 ef       	ldi	r24, 0xF3	; 243
+  56:	84 bd       	out	0x24, r24	; 36
+	TCCR0B=(1<<CS00);
+  58:	81 e0       	ldi	r24, 0x01	; 1
+  5a:	85 bd       	out	0x25, r24	; 37
+	OCR0A =30;
+  5c:	8e e1       	ldi	r24, 0x1E	; 30
+  5e:	87 bd       	out	0x27, r24	; 39
+	uint8_t val2=0;
+	while(1)
+	{
+		
+		
+		OCR0A =  255;
+  60:	8f ef       	ldi	r24, 0xFF	; 255
+  62:	87 bd       	out	0x27, r24	; 39
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  64:	2f ef       	ldi	r18, 0xFF	; 255
+  66:	80 e7       	ldi	r24, 0x70	; 112
+  68:	92 e0       	ldi	r25, 0x02	; 2
+  6a:	21 50       	subi	r18, 0x01	; 1
+  6c:	80 40       	sbci	r24, 0x00	; 0
+  6e:	90 40       	sbci	r25, 0x00	; 0
+  70:	e1 f7       	brne	.-8      	; 0x6a <main+0x20>
+  72:	00 c0       	rjmp	.+0      	; 0x74 <main+0x2a>
+  74:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  240;
+  76:	80 ef       	ldi	r24, 0xF0	; 240
+  78:	87 bd       	out	0x27, r24	; 39
+  7a:	2f ef       	ldi	r18, 0xFF	; 255
+  7c:	80 e7       	ldi	r24, 0x70	; 112
+  7e:	92 e0       	ldi	r25, 0x02	; 2
+  80:	21 50       	subi	r18, 0x01	; 1
+  82:	80 40       	sbci	r24, 0x00	; 0
+  84:	90 40       	sbci	r25, 0x00	; 0
+  86:	e1 f7       	brne	.-8      	; 0x80 <main+0x36>
+  88:	00 c0       	rjmp	.+0      	; 0x8a <main+0x40>
+  8a:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  220;
+  8c:	8c ed       	ldi	r24, 0xDC	; 220
+  8e:	87 bd       	out	0x27, r24	; 39
+  90:	2f ef       	ldi	r18, 0xFF	; 255
+  92:	80 e7       	ldi	r24, 0x70	; 112
+  94:	92 e0       	ldi	r25, 0x02	; 2
+  96:	21 50       	subi	r18, 0x01	; 1
+  98:	80 40       	sbci	r24, 0x00	; 0
+  9a:	90 40       	sbci	r25, 0x00	; 0
+  9c:	e1 f7       	brne	.-8      	; 0x96 <main+0x4c>
+  9e:	00 c0       	rjmp	.+0      	; 0xa0 <main+0x56>
+  a0:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  190;
+  a2:	8e eb       	ldi	r24, 0xBE	; 190
+  a4:	87 bd       	out	0x27, r24	; 39
+  a6:	2f ef       	ldi	r18, 0xFF	; 255
+  a8:	80 e7       	ldi	r24, 0x70	; 112
+  aa:	92 e0       	ldi	r25, 0x02	; 2
+  ac:	21 50       	subi	r18, 0x01	; 1
+  ae:	80 40       	sbci	r24, 0x00	; 0
+  b0:	90 40       	sbci	r25, 0x00	; 0
+  b2:	e1 f7       	brne	.-8      	; 0xac <main+0x62>
+  b4:	00 c0       	rjmp	.+0      	; 0xb6 <main+0x6c>
+  b6:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  140;
+  b8:	8c e8       	ldi	r24, 0x8C	; 140
+  ba:	87 bd       	out	0x27, r24	; 39
+  bc:	2f ef       	ldi	r18, 0xFF	; 255
+  be:	80 e7       	ldi	r24, 0x70	; 112
+  c0:	92 e0       	ldi	r25, 0x02	; 2
+  c2:	21 50       	subi	r18, 0x01	; 1
+  c4:	80 40       	sbci	r24, 0x00	; 0
+  c6:	90 40       	sbci	r25, 0x00	; 0
+  c8:	e1 f7       	brne	.-8      	; 0xc2 <main+0x78>
+  ca:	00 c0       	rjmp	.+0      	; 0xcc <main+0x82>
+  cc:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  90;
+  ce:	8a e5       	ldi	r24, 0x5A	; 90
+  d0:	87 bd       	out	0x27, r24	; 39
+  d2:	2f ef       	ldi	r18, 0xFF	; 255
+  d4:	80 e7       	ldi	r24, 0x70	; 112
+  d6:	92 e0       	ldi	r25, 0x02	; 2
+  d8:	21 50       	subi	r18, 0x01	; 1
+  da:	80 40       	sbci	r24, 0x00	; 0
+  dc:	90 40       	sbci	r25, 0x00	; 0
+  de:	e1 f7       	brne	.-8      	; 0xd8 <main+0x8e>
+  e0:	00 c0       	rjmp	.+0      	; 0xe2 <main+0x98>
+  e2:	00 00       	nop
+		_delay_ms(val1);
+		OCR0A =  30;
+  e4:	8e e1       	ldi	r24, 0x1E	; 30
+  e6:	87 bd       	out	0x27, r24	; 39
+  e8:	2f ef       	ldi	r18, 0xFF	; 255
+  ea:	80 e7       	ldi	r24, 0x70	; 112
+  ec:	92 e0       	ldi	r25, 0x02	; 2
+  ee:	21 50       	subi	r18, 0x01	; 1
+  f0:	80 40       	sbci	r24, 0x00	; 0
+  f2:	90 40       	sbci	r25, 0x00	; 0
+  f4:	e1 f7       	brne	.-8      	; 0xee <main+0xa4>
+  f6:	00 c0       	rjmp	.+0      	; 0xf8 <main+0xae>
+  f8:	00 00       	nop
+  fa:	b2 cf       	rjmp	.-156    	; 0x60 <main+0x16>
+
+000000fc <system_init>:
+{
+	/* On AVR devices all peripherals are enabled from power on reset, this
+	 * disables all peripherals to save power. Driver shall enable
+	 * peripheral if used */
+
+	PRR = (1 << PRSPI) | (1 << PRTIM2) | (1 << PRTIM0) | (1 << PRTIM1) | (1 << PRTWI) | (1 << PRUSART0) | (1 << PRADC);
+  fc:	8f ee       	ldi	r24, 0xEF	; 239
+  fe:	80 93 64 00 	sts	0x0064, r24	; 0x800064 <__TEXT_REGION_LENGTH__+0x7fe064>
+		break;
+	case PORT_DIR_OUT:
+		DDRB |= mask;
+		break;
+	case PORT_DIR_OFF:
+		DDRB &= ~mask;
+ 102:	84 b1       	in	r24, 0x04	; 4
+ 104:	14 b8       	out	0x04, r1	; 4
+
+		PORTB |= mask;
+ 106:	85 b1       	in	r24, 0x05	; 5
+ 108:	9f ef       	ldi	r25, 0xFF	; 255
+ 10a:	95 b9       	out	0x05, r25	; 5
+		break;
+	case PORT_DIR_OUT:
+		DDRC |= mask;
+		break;
+	case PORT_DIR_OFF:
+		DDRC &= ~mask;
+ 10c:	87 b1       	in	r24, 0x07	; 7
+ 10e:	80 78       	andi	r24, 0x80	; 128
+ 110:	87 b9       	out	0x07, r24	; 7
+
+		PORTC |= mask;
+ 112:	88 b1       	in	r24, 0x08	; 8
+ 114:	8f 67       	ori	r24, 0x7F	; 127
+ 116:	88 b9       	out	0x08, r24	; 8
+		break;
+	case PORT_DIR_OUT:
+		DDRD |= mask;
+		break;
+	case PORT_DIR_OFF:
+		DDRD &= ~mask;
+ 118:	8a b1       	in	r24, 0x0a	; 10
+ 11a:	1a b8       	out	0x0a, r1	; 10
+
+		PORTD |= mask;
+ 11c:	8b b1       	in	r24, 0x0b	; 11
+ 11e:	9b b9       	out	0x0b, r25	; 11
+ * \return Initialization status.
+ */
+static inline int8_t sysctrl_init()
+{
+	/* Set up system clock prescaler according to configuration */
+	protected_write_io((void *)&CLKPR, 1 << CLKPCE, (0 << CLKPS3) | (0 << CLKPS2) | (0 << CLKPS1) | (0 << CLKPS0));
+ 120:	40 e0       	ldi	r20, 0x00	; 0
+ 122:	60 e8       	ldi	r22, 0x80	; 128
+ 124:	81 e6       	ldi	r24, 0x61	; 97
+ 126:	90 e0       	ldi	r25, 0x00	; 0
+ 128:	03 d0       	rcall	.+6      	; 0x130 <protected_write_io>
+
+	SMCR = (0 << SM2) | (0 << SM1) | (0 << SM0) | // Idle
+ 12a:	13 be       	out	0x33, r1	; 51
+	       (0 << SE);
+
+	MCUCR = (0 << PUD);
+ 12c:	15 be       	out	0x35, r1	; 53
+ 12e:	08 95       	ret
+
+00000130 <protected_write_io>:
+#if defined(__GNUC__)
+	/*
+	 * We need to disable interrupts globally before the protected
+	 * sequence. In order to do that we must save SREG first.
+	 */
+	in      r18,    _SFR_IO_ADDR(SREG)
+ 130:	2f b7       	in	r18, 0x3f	; 63
+	cli
+ 132:	f8 94       	cli
+  
+#ifdef RAMPZ
+	out     _SFR_IO_ADDR(RAMPZ), r1         // Clear bits 23:16 of Z
+#endif
+	movw    r30, r24                // Load addr into Z
+ 134:	fc 01       	movw	r30, r24
+	st      Z, r22                  // Write protection bit to I/O register
+ 136:	60 83       	st	Z, r22
+	st      Z, r20                  // Write value to I/O register
+ 138:	40 83       	st	Z, r20
+	out     _SFR_IO_ADDR(SREG), r18
+ 13a:	2f bf       	out	0x3f, r18	; 63
+
+	ret                             // Return to caller
+ 13c:	08 95       	ret
+
+0000013e <_exit>:
+ 13e:	f8 94       	cli
+
+00000140 <__stop_program>:
+ 140:	ff cf       	rjmp	.-2      	; 0x140 <__stop_program>
